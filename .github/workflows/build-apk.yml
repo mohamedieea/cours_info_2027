@@ -23,12 +23,20 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Prepare minimal www
+        run: |
+          rm -rf www
+          mkdir -p www
+          echo "<!DOCTYPE html><html><body>Chargement...</body></html>" > www/index.html
+
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Add Android platform and sync
+      - name: Sync Capacitor
         run: |
-          npx cap add android
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
           npx cap sync android
 
       - name: Build Debug APK
